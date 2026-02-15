@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ha'il Eco-Shield Design System */
+
+@layer base {
+  :root {
+    /* Base Colors */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 197 100% 50%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 197 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Mission Colors */
+    --mission-floods: 197 100% 50%;
+    --mission-fires: 348 100% 51%;
+    --mission-pests: 105 100% 62%;
+
+    /* Glass Effect */
+    --glass-bg: 222 47% 11% / 0.8;
+    --glass-border: 0 0% 100% / 0.1;
+    --glass-blur: 16px;
+
+    /* Neon Glow */
+    --glow-cyan: 0 0 20px hsl(197 100% 50% / 0.5);
+    --glow-red: 0 0 20px hsl(348 100% 51% / 0.5);
+    --glow-green: 0 0 20px hsl(105 100% 62% / 0.5);
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 197 100% 50%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 197 100% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', 'Tajawal', sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl;
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  /* Mission-specific glow borders */
+  .glow-border-floods {
+    box-shadow: inset 0 0 0 1px hsl(var(--mission-floods) / 0.3),
+                0 0 20px hsl(var(--mission-floods) / 0.2);
+  }
+
+  .glow-border-fires {
+    box-shadow: inset 0 0 0 1px hsl(var(--mission-fires) / 0.3),
+                0 0 20px hsl(var(--mission-fires) / 0.2);
+  }
+
+  .glow-border-pests {
+    box-shadow: inset 0 0 0 1px hsl(var(--mission-pests) / 0.3),
+                0 0 20px hsl(var(--mission-pests) / 0.2);
+  }
+
+  /* Neon text glow */
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(var(--mission-floods) / 0.7),
+                 0 0 20px hsl(var(--mission-floods) / 0.5),
+                 0 0 30px hsl(var(--mission-floods) / 0.3);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px hsl(var(--mission-fires) / 0.7),
+                 0 0 20px hsl(var(--mission-fires) / 0.5),
+                 0 0 30px hsl(var(--mission-fires) / 0.3);
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 10px hsl(var(--mission-pests) / 0.7),
+                 0 0 20px hsl(var(--mission-pests) / 0.5),
+                 0 0 30px hsl(var(--mission-pests) / 0.3);
+  }
+
+  /* Bilingual text styling */
+  .bilingual {
+    font-family: 'Inter', 'Tajawal', sans-serif;
+  }
+
+  .arabic {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    direction: rtl;
+  }
+
+  /* Arabic text variants */
+  .arabic-regular {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+    direction: rtl;
+  }
+
+  .arabic-medium {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 500;
+    direction: rtl;
+  }
+
+  .arabic-bold {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    direction: rtl;
+  }
+}
+
+@layer utilities {
+  /* Pulse animation */
+  .animate-pulse-slow {
+    animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+  }
+
+  /* Grid background animation */
+  .animate-grid {
+    animation: grid-move 20s linear infinite;
+  }
+
+  @keyframes grid-move {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 50px 50px;
+    }
+  }
+
+  /* Flowing border animation for polygons */
+  .animate-flow {
+    animation: flow 3s linear infinite;
+  }
+
+  @keyframes flow {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 30;
+    }
+  }
+
+  /* Heat shimmer effect */
+  .animate-heat {
+    animation: heat 2s ease-in-out infinite;
+  }
+
+  @keyframes heat {
+    0%, 100% {
+      filter: blur(0px);
+      opacity: 0.8;
+    }
+    50% {
+      filter: blur(1px);
+      opacity: 1;
+    }
+  }
+
+  /* Particle scatter for pests */
+  .animate-scatter {
+    animation: scatter 4s ease-in-out infinite;
+  }
+
+  @keyframes scatter {
+    0%, 100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(2px, -2px);
+    }
+    50% {
+      transform: translate(-1px, 1px);
+    }
+    75% {
+      transform: translate(1px, 2px);
+    }
+  }
+
+  /* Fade in up animation */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide in from right */
+  .animate-slide-in-right {
+    animation: slide-in-right 0.4s ease-out forwards;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Slide out to right */
+  .animate-slide-out-right {
+    animation: slide-out-right 0.4s ease-out forwards;
+  }
+
+  @keyframes slide-out-right {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
+
+/* Leaflet overrides for dark theme */
+.leaflet-container {
+  background: hsl(222 47% 11%) !important;
+  font-family: 'Inter', 'Tajawal', sans-serif !important;
+}
+
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* Leaflet zoom control is custom styled in MapContainer.tsx */
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.7);
+}
+
+/* Hide default Chatbase bubble button - we use our custom UI buttons instead */
+#chatbase-bubble-button {
+  display: none !important;
+}
